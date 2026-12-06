@@ -2,96 +2,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <title>Football AI Predictions</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #07111f;
-      color: white;
-    }
-    header {
-      padding: 22px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #243449;
-    }
-    .logo { font-size: 21px; font-weight: bold; }
-    .logo span { color: #20d99a; }
-    nav a {
-      color: #c3d0df;
-      text-decoration: none;
-      margin-left: 12px;
-      font-size: 13px;
-    }
-    .hero {
-      padding: 55px 20px;
-      text-align: center;
-      background: linear-gradient(145deg, #102b3b, #07111f);
-    }
-    .hero h1 { font-size: 35px; margin: 10px 0; }
-    .hero h1 span { color: #20d99a; }
-    .hero p { color: #aab8c8; line-height: 1.6; }
-    .tag {
-      color: #20d99a;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-    .button {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 14px 24px;
-      background: #20d99a;
-      color: #07111f;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
-    }
-    main { padding: 25px 18px; max-width: 850px; margin: auto; }
-    h2 { font-size: 22px; }
-    .card {
-      background: #112033;
-      border: 1px solid #26394f;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 15px 0;
-    }
-    .match {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .team { font-weight: bold; }
-    .pick { color: #20d99a; font-weight: bold; }
-    .muted { color: #9babc0; font-size: 13px; }
-    .notice {
-      background: #172b32;
-      padding: 14px;
-      border-radius: 8px;
-      color: #b9d6cb;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8494a8;
-      font-size: 12px;
-      border-top: 1px solid #243449;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07131f">
+<title>Football AI | Smart Football Analysis</title>
+<meta name="description" content="Football statistics, match analysis and data-driven predictions.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #07131f;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+header {
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0c1c2b;
+  border-bottom: 1px solid #203448;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: #22dfa0;
+}
+
+nav a {
+  color: #d5e2ed;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 75px 20px;
+  text-align: center;
+  background: linear-gradient(140deg, #123b38, #07131f 75%);
+}
+
+.tag {
+  color: #22dfa0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 7vw, 55px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #22dfa0;
+}
+
+.hero p {
+  color: #b2c3d1;
+  max-width: 520px;
+  margin: auto;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
+  border-radius: 7px;
+  background: #22dfa0;
+  color: #07131f;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.section-title {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: #91a5b7;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #102235;
+  border: 1px solid #263e52;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.card p {
+  color: #a8b9c8;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  color: #22dfa0;
+  background: #123d34;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.match-placeholder {
+  text-align: center;
+  padding: 24px 12px;
+  background: #0b1a29;
+  border-radius: 9px;
+  margin-top: 12px;
+  color: #a8b9c8;
+}
+
+.highlight {
+  color: #22dfa0;
+  font-weight: bold;
+}
+
+.premium {
+  text-align: center;
+  background: linear-gradient(135deg, #123d35, #102235);
+  border: 1px solid #24765e;
+  border-radius: 14px;
+  padding: 35px 20px;
+}
+
+.premium p {
+  color: #c0d0d9;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #203448;
+  color: #8398aa;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  header {
+    padding: 16px 12px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 55px 15px;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">FOOTBALL<span>AI</span></div>
+  <div class="logo">FOOTBALL AI ⚽</div>
   <nav>
+    <a href="#matches">Matches</a>
     <a href="#predictions">Predictions</a>
     <a href="#about">About</a>
   </nav>
@@ -99,70 +200,120 @@
 
 <section class="hero">
   <div class="tag">SMARTER FOOTBALL ANALYSIS</div>
-  <h1>Predict Better.<br><span>Understand Football.</span></h1>
-  <p>Football match analysis, statistical insights<br>and daily predictions in one place.</p>
-  <a class="button" href="#predictions">Explore Predictions</a>
+
+  <h1>
+    Understand Football.<br>
+    <span>Predict Smarter.</span>
+  </h1>
+
+  <p>
+    Discover football statistics, match insights
+    and data-driven predictions in one place.
+  </p>
+
+  <a href="#matches" class="button">Explore Match Centre</a>
 </section>
 
-<main id="predictions">
-  <h2>Today's Predictions</h2>
-  <p class="muted">Our prediction centre is being developed.</p>
+<main>
+
+<section id="matches">
+  <h2 class="section-title">⚽ Upcoming Matches</h2>
+  <p class="section-description">
+    Follow upcoming football fixtures from different leagues.
+  </p>
 
   <div class="card">
-    <div class="match">
-      <span class="team">Home Team</span>
-      <span class="muted">VS</span>
-      <span class="team">Away Team</span>
-    </div>
-    <hr style="border-color:#26394f">
-    <p class="muted">Prediction</p>
-    <p class="pick">Coming soon</p>
-    <p class="muted">Match data and analysis will appear here.</p>
-  </div>
-
-  <div class="notice">
-    DEMO WEBSITE: This is a preview. No live fixtures or verified
-    AI predictions are available yet. We will add real match data
-    and test our prediction system before publishing picks.
-  </div>
-
-  <section id="about">
-    <h2>About Our Platform</h2>
-    <p class="muted">
-      Our goal is to use football statistics and data-driven
-      analysis to help fans understand upcoming matches.
-      We believe in transparency, responsible predictions
-      and tracking every result.
+    <span class="status">MATCH CENTRE</span>
+    <h3>Fixtures Coming Soon</h3>
+    <p>
+      Our football data connection is being prepared.
+      Upcoming fixtures will appear here when live data is connected.
     </p>
-  </section>
+  </div>
+</section>
+
+<section id="predictions">
+  <h2 class="section-title">🔥 Daily Best Predictions</h2>
+  <p class="section-description">
+    Our goal is to identify the strongest statistical opportunities.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="status">IN DEVELOPMENT</span>
+      <h3>Match Winner</h3>
+      <p>Statistical home, draw and away probabilities.</p>
+    </div>
+
+    <div class="card">
+      <span class="status">IN DEVELOPMENT</span>
+      <h3>Over / Under Goals</h3>
+      <p>Analysis of expected goals and scoring patterns.</p>
+    </div>
+
+    <div class="card">
+      <span class="status">IN DEVELOPMENT</span>
+      <h3>Both Teams to Score</h3>
+      <p>Statistical analysis of both teams' scoring potential.</p>
+    </div>
+
+    <div class="card">
+      <span class="status">IN DEVELOPMENT</span>
+      <h3>Double Chance</h3>
+      <p>Analysis of possible match outcome combinations.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">📊 Prediction Performance</h2>
+  <p class="section-description">
+    Every prediction will be recorded and checked against the final result.
+  </p>
+
+  <div class="card">
+    <div class="match-placeholder">
+      <h3>Performance Tracker</h3>
+      <p>Our verified prediction history will appear here.</p>
+      <p class="highlight">Transparent results. No hidden losses.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">🧠 About Our Platform</h2>
+
+  <div class="card">
+    <h3>Football Meets Data</h3>
+    <p>
+      We are building a football analytics platform that
+      uses match statistics, team performance and
+      mathematical models to analyse upcoming games.
+    </p>
+    <br>
+    <p>
+      Our mission is to provide useful football insights
+      and honest, measurable prediction performance.
+    </p>
+  </div>
+</section>
+
+<section class="premium">
+  <h2>Become a Premium Member</h2>
+  <p>
+    Premium football analysis and advanced statistics
+    are planned for a future release.
+  </p>
+  <a href="#about" class="button">Coming Soon</a>
+</section>
+
 </main>
 
 <footer>
-  © 2026 Football AI Predictions. All rights reserved.<br><br>
-  Predictions are estimates, not guarantees.
-  Please enjoy football responsibly.
+  <p>© 2026 Football AI. All rights reserved.</p>
+  <p>Predictions are estimates, not guarantees.</p>
+  <p>Please enjoy football responsibly.</p>
 </footer>
 
 </body>
 </html>
-<section id="match-centre" style="padding:25px 18px;max-width:850px;margin:auto;">
-  <h2 style="color:#20d99a;">⚽ PredPeak Match Centre</h2>
-  <p style="color:#aab8c8;">Your home for upcoming football matches and statistical predictions.</p>
-
-  <div style="background:#112033;padding:20px;border-radius:12px;border:1px solid #26394f;margin-top:15px;">
-    <h3 style="color:white;">Upcoming Matches</h3>
-    <p style="color:#aab8c8;">Football fixtures will appear here soon.</p>
-    <p style="color:#20d99a;font-weight:bold;">Match data integration coming soon</p>
-  </div>
-
-  <div style="background:#112033;padding:20px;border-radius:12px;border:1px solid #26394f;margin-top:15px;">
-    <h3 style="color:white;">Daily Best Picks</h3>
-    <p style="color:#aab8c8;">Our statistical prediction system is under development.</p>
-  </div>
-
-  <div style="background:#112033;padding:20px;border-radius:12px;border:1px solid #26394f;margin-top:15px;">
-    <h3 style="color:white;">Prediction Results</h3>
-    <p style="color:#aab8c8;">Every prediction will be tracked transparently, including losses.</p>
-  </div>
-</section>
-

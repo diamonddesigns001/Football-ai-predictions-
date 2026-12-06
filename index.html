@@ -315,5 +315,47 @@ footer {
   <p>Please enjoy football responsibly.</p>
 </footer>
 
+<section id="live-fixtures" style="padding:25px 15px;color:white;background:#101827;">
+  <h2>⚽ Upcoming Matches</h2>
+  <p id="fixture-status">Loading upcoming matches...</p>
+  <div id="fixture-list"></div>
+</section>
+
+<script>
+async function loadFixtures() {
+  const status = document.getElementById("fixture-status");
+  const list = document.getElementById("fixture-list");
+
+  try {
+    const response = await fetch("./data/fixtures.json");
+    if (!response.ok) throw new Error("Could not load fixtures");
+
+    const data = await response.json();
+    const matches = data.matches || [];
+
+    if (matches.length === 0) {
+      status.textContent = "No upcoming matches found.";
+      return;
+    }
+
+    status.textContent = "Upcoming fixtures";
+
+    list.innerHTML = matches.map(match => `
+      <div style="background:#1e293b;padding:15px;margin:12px 0;border-radius:10px;">
+        <strong>${match.homeTeam.name} vs ${match.awayTeam.name}</strong>
+        <p>${match.competition.name}</p>
+        <p>${new Date(match.utcDate).toLocaleString()}</p>
+        <small>${match.status}</small>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    status.textContent = "Fixtures could not load. Please try again later.";
+  }
+}
+
+loadFixtures();
+</script>
+
 </body>
 </html>
